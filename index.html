@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eduvate Classroom Apps | AP Psychology Classroom Apps</title>
+  <meta name="description" content="Teacher-built AP Psychology classroom apps for research methods, writing practice, data interpretation, science practices, and review — without the platform headache." />
+  <meta name="theme-color" content="#0b1726" />
+  <meta property="og:title" content="Eduvate Classroom Apps" />
+  <meta property="og:description" content="Teacher-ready AP Psychology classroom apps, product proof, free starter tools, and TPT resources." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/logos/eduvate-mark.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --ink: #0b1220;
+      --navy-950: #07111f;
+      --navy-900: #0b1726;
+      --navy-850: #101d31;
+      --navy-800: #15243b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --cream: #fff7e8;
+      --paper: #fffbf2;
+      --white: #ffffff;
+      --blue: #2563eb;
+      --blue-2: #4f46e5;
+      --cyan: #06b6d4;
+      --teal: #0f9488;
+      --gold: #f6b73c;
+      --gold-2: #ffd166;
+      --purple: #6d3fb3;
+      --coral: #ff6b5f;
+      --green: #22c55e;
+      --shadow: 0 24px 60px rgba(2, 8, 23, .22);
+      --shadow-soft: 0 16px 36px rgba(15, 23, 42, .12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(79, 70, 229, .18), transparent 30%),
+        radial-gradient(circle at 90% 12%, rgba(246, 183, 60, .16), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, #fffaf0 40%, #f7fbff 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      z-index: 999;
+      background: var(--white);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(248, 251, 255, .82);
+      border-bottom: 1px solid rgba(148, 163, 184, .28);
+    }
+    .nav-wrap {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 230px;
+    }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; box-shadow: 0 8px 20px rgba(37, 99, 235, .18); }
+    .brand strong { display: block; font-size: 1rem; letter-spacing: -.02em; }
+    .brand span { display: block; font-size: .78rem; color: var(--slate-600); margin-top: -2px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a:not(.btn) {
+      text-decoration: none;
+      font-weight: 800;
+      color: var(--slate-600);
+      font-size: .86rem;
+      padding: 9px 10px;
+      border-radius: 999px;
+    }
+    .nav-links a:not(.btn):hover,
+    .nav-links a:not(.btn):focus { background: rgba(37, 99, 235, .08); color: var(--blue); outline: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 17px;
+      font-weight: 900;
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-2)); box-shadow: 0 14px 32px rgba(37, 99, 235, .28); }
+    .btn-primary:hover { box-shadow: 0 18px 42px rgba(37, 99, 235, .34); }
+    .btn-dark { color: #fff; background: var(--navy-900); box-shadow: 0 14px 30px rgba(15, 23, 42, .24); }
+    .btn-light { color: var(--ink); background: #fff; border: 1px solid rgba(148, 163, 184, .42); box-shadow: 0 12px 24px rgba(15, 23, 42, .08); }
+    .btn-gold { color: #16181f; background: linear-gradient(135deg, var(--gold-2), var(--gold)); box-shadow: 0 14px 30px rgba(246, 183, 60, .25); }
+    .btn-outline { color: #fff; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); }
+
+    .section { padding: 86px 0; }
+    .section-tight { padding: 52px 0; }
+    .container { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      background: rgba(37, 99, 235, .08);
+      border: 1px solid rgba(37, 99, 235, .14);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .78rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: 16px;
+    }
+    .eyebrow.dark { color: #dbeafe; background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); }
+    .section-title { font-size: clamp(2rem, 4vw, 3.65rem); line-height: .98; margin: 0 0 18px; letter-spacing: -.055em; }
+    .section-lede { max-width: 740px; color: var(--slate-600); font-size: 1.11rem; margin: 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 70% 12%, rgba(255, 209, 102, .22), transparent 32%),
+        radial-gradient(circle at 12% 20%, rgba(6, 182, 212, .18), transparent 34%),
+        linear-gradient(135deg, #07111f 0%, #0b1726 45%, #172554 100%);
+      padding: 76px 0 54px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .20;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(180deg, #000, transparent 80%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(380px, .98fr);
+      gap: 42px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 6.7vw, 6.2rem); line-height: .9; margin: 0 0 22px; letter-spacing: -.075em; max-width: 790px; }
+    .hero p { color: #dbe7ff; font-size: clamp(1.07rem, 1.8vw, 1.32rem); max-width: 720px; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-mini { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+    .hero-mini span {
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .lab-console {
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: var(--shadow);
+    }
+    .console-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .lights { display: flex; gap: 7px; }
+    .lights span { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+    .lights span:nth-child(2) { background: var(--gold); }
+    .lights span:nth-child(3) { background: var(--green); }
+    .console-label { font-size: .75rem; font-weight: 950; letter-spacing: .12em; color: #cbd5e1; text-transform: uppercase; }
+    .preview-stack { display: grid; gap: 14px; }
+    .preview-card {
+      background: rgba(255,255,255,.94);
+      color: var(--ink);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, .25);
+    }
+    .preview-card.featured { transform: rotate(-1.1deg); }
+    .preview-card:nth-child(2) { transform: translateX(16px) rotate(1deg); }
+    .preview-card img { width: 100%; height: 190px; object-fit: contain; background: #fffaf0; border-bottom: 1px solid rgba(148, 163, 184, .25); }
+    .preview-card .pc-body { padding: 14px 16px; }
+    .preview-card h3 { margin: 0 0 4px; font-size: 1rem; line-height: 1.1; }
+    .preview-card p { margin: 0; color: var(--slate-600); font-size: .86rem; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 9px; font-size: .72rem; font-weight: 950; background: var(--slate-100); color: var(--slate-700); }
+    .badge.gold { background: #fff2c8; color: #8a5400; }
+    .badge.blue { background: #e8f0ff; color: #1d4ed8; }
+    .badge.teal { background: #dcfffb; color: #0f766e; }
+    .badge.purple { background: #f1e8ff; color: #6d3fb3; }
+
+    .trust-strip {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      position: relative;
+    }
+    .trust-strip div {
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: #e2e8f0;
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 900;
+      font-size: .9rem;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .free-section { background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,247,232,.78)); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-grid.four { grid-template-columns: repeat(4, 1fr); }
+    .card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      position: relative;
+    }
+    .card-pad { padding: 22px; }
+    .product-img { background: linear-gradient(135deg, #eff6ff, #fff7ed); padding: 12px; border-bottom: 1px solid rgba(148, 163, 184, .22); }
+    .product-img img { width: 100%; aspect-ratio: 16/10; object-fit: contain; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .18); }
+    .product-card h3 { margin: 0 0 8px; font-size: 1.22rem; line-height: 1.12; letter-spacing: -.025em; }
+    .product-card p { color: var(--slate-600); margin: 0 0 14px; font-size: .96rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .list-title { margin: 14px 0 7px; font-size: .78rem; color: var(--slate-500); font-weight: 950; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .mini-list li { border-radius: 999px; background: #f8fafc; border: 1px solid rgba(148, 163, 184, .22); padding: 5px 8px; color: var(--slate-600); font-size: .78rem; font-weight: 800; }
+    .tech-note { border-left: 4px solid var(--teal); background: #effefa; color: #0f766e; padding: 10px 12px; border-radius: 12px; font-weight: 800; font-size: .82rem; margin: 12px 0 16px; }
+
+    .featured {
+      background:
+        radial-gradient(circle at 88% 10%, rgba(255, 209, 102, .25), transparent 35%),
+        linear-gradient(135deg, #111827, #0b1726 58%, #271a55);
+      color: #fff;
+      overflow: hidden;
+    }
+    .featured-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; align-items: center; }
+    .featured .section-title, .featured h2 { color: #fff; }
+    .featured .section-lede { color: #cbd5e1; }
+    .feature-panel {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .feature-panel img { width: 100%; border-radius: 22px; background: var(--paper); object-fit: contain; border: 1px solid rgba(255,255,255,.15); }
+    .feature-info h3 { font-size: clamp(2rem, 4vw, 4.2rem); line-height: .94; margin: 0 0 14px; letter-spacing: -.06em; }
+    .feature-info p { color: #dbeafe; font-size: 1.08rem; margin: 0 0 18px; }
+    .feature-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+    .feature-stats div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px; }
+    .feature-stats strong { display:block; font-size: 1.3rem; color: var(--gold-2); }
+    .feature-stats span { color: #cbd5e1; font-size: .82rem; font-weight: 800; }
+
+    .value-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .value-card { padding: 22px; border-radius: var(--radius-lg); background: #fff; border: 1px solid rgba(148, 163, 184, .26); box-shadow: 0 12px 30px rgba(15, 23, 42, .07); }
+    .value-icon { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #e8f0ff, #fff7df); margin-bottom: 15px; font-size: 1.25rem; }
+    .value-card h3 { margin: 0 0 8px; line-height: 1.08; font-size: 1.05rem; }
+    .value-card p { margin: 0; color: var(--slate-600); font-size: .91rem; }
+    .constraint-note {
+      margin-top: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--paper), #eff6ff);
+      border: 1px solid rgba(246, 183, 60, .35);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .constraint-note .stamp { color: #8a5400; background: #fff2c8; border: 1px solid rgba(246,183,60,.35); border-radius: 999px; padding: 8px 10px; font-weight: 950; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    .constraint-note p { margin: 0; color: var(--slate-700); font-weight: 650; }
+
+    .workflow { background: rgba(15, 23, 42, .035); }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+    .step { background: var(--white); border: 1px solid rgba(148, 163, 184, .26); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-soft); position: relative; overflow: hidden; }
+    .step::before { counter-increment: step; content: counter(step); width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; display: grid; place-items: center; font-weight: 950; margin-bottom: 24px; box-shadow: 0 10px 20px rgba(37, 99, 235, .22); }
+    .step h3 { margin: 0 0 8px; font-size: 1rem; }
+    .step p { margin: 0; color: var(--slate-600); font-size: .92rem; }
+
+    .collections-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .collection-card { padding: 24px; border-radius: var(--radius-lg); border: 1px solid rgba(148, 163, 184, .26); background: rgba(255,255,255,.9); box-shadow: var(--shadow-soft); }
+    .collection-card h3 { margin: 0 0 9px; font-size: 1.35rem; letter-spacing: -.03em; }
+    .collection-card p { color: var(--slate-600); margin: 0 0 14px; }
+    .focus-list { display: flex; gap: 7px; flex-wrap: wrap; margin: 14px 0 18px; padding: 0; list-style: none; }
+    .focus-list li { background: #eef6ff; color: #1d4ed8; border-radius: 999px; padding: 6px 9px; font-size: .78rem; font-weight: 850; }
+
+    .signup {
+      color: #fff;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, .24), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(246, 183, 60, .20), transparent 28%),
+        linear-gradient(135deg, #0b1726, #111827);
+    }
+    .signup-grid { display: grid; grid-template-columns: 1fr .85fr; gap: 24px; align-items: stretch; }
+    .signup-panel, .contact-panel { border-radius: var(--radius-xl); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); padding: 30px; box-shadow: var(--shadow); }
+    .signup-panel h2 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: .96; margin: 0 0 14px; letter-spacing: -.055em; }
+    .signup-panel p, .contact-panel p { color: #cbd5e1; font-size: 1.02rem; }
+    .signup-promise { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 16px; margin: 20px 0; color: #dbeafe; font-weight: 750; }
+    .form-fields { display: grid; gap: 10px; margin: 18px 0; }
+    .field-demo { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px dashed rgba(255,255,255,.20); border-radius: 16px; padding: 12px 14px; color: #e2e8f0; background: rgba(255,255,255,.04); }
+    .field-demo span { font-weight: 900; }
+    .field-demo small { color: #94a3b8; font-weight: 800; }
+    .contact-panel h3 { margin: 0 0 8px; font-size: 1.55rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    footer { background: #060c16; color: #94a3b8; padding: 28px 0; }
+    .footer-grid { display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; }
+    .footer-brand { display:flex; align-items:center; gap:12px; color:#e2e8f0; font-weight:900; }
+    .footer-brand img { width:36px; height:36px; border-radius:10px; }
+    .footer-links { display:flex; gap:12px; flex-wrap:wrap; }
+    .footer-links a { color:#cbd5e1; text-decoration:none; font-weight:800; font-size:.9rem; }
+    .footer-links a:hover { color:#fff; }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .featured-grid, .signup-grid { grid-template-columns: 1fr; }
+      .trust-strip, .value-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+      .product-grid, .product-grid.four { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 760px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .nav-links a:not(.btn) { display:none; }
+      .hero { padding-top: 46px; }
+      .hero h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
+      .preview-card:nth-child(2), .preview-card.featured { transform: none; }
+      .trust-strip, .value-grid, .steps, .product-grid, .product-grid.four, .collections-grid { grid-template-columns: 1fr; }
+      .constraint-note { grid-template-columns: 1fr; }
+      .feature-stats { grid-template-columns: 1fr; }
+      .section { padding: 62px 0; }
+      .brand { min-width: auto; }
+      .btn { width: 100%; }
+      .hero-actions .btn, .contact-actions .btn { width: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" aria-label="Eduvate site header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Eduvate Classroom Apps home">
+        <img src="assets/logos/eduvate-mark.svg" alt="Eduvate Classroom Apps logo mark" />
+        <span><strong>Eduvate Classroom Apps</strong><span>AP Psychology app-based practice</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#free-apps">Free Apps</a>
+        <a href="#new">New</a>
+        <a href="#why">Why Eduvate</a>
+        <a href="#collections">Collections</a>
+        <a href="#updates">Join Updates</a>
+        <a class="btn btn-primary" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">Browse TPT Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow dark">Eduvate Classroom App Lab</span>
+            <h1 id="hero-title">Teacher-built AP Psychology classroom apps without the platform headache.</h1>
+            <p>Eduvate creates no-login classroom tools that help AP Psychology students practice research methods, writing, data interpretation, science practices, and review through polished app-based activities teachers can actually use.</p>
+            <div class="hero-actions" aria-label="Primary landing page actions">
+              <a class="btn btn-gold" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">Browse the TPT Store</a>
+              <a class="btn btn-outline" href="#free-apps">Start with Free Apps</a>
+              <a class="btn btn-outline" href="https://forms.gle/yZCrAmU6JjY2CxzQ9" target="_blank" rel="noopener">Join the Update List</a>
+            </div>
+            <div class="hero-mini" aria-label="Eduvate product focus areas">
+              <span>Research Methods</span>
+              <span>AAQ / FRQ Writing</span>
+              <span>Data Interpretation</span>
+              <span>Game-Based Review</span>
+            </div>
+          </div>
+
+          <aside class="lab-console" aria-label="Eduvate app preview console">
+            <div class="console-top">
+              <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="console-label">Product Proof Console</div>
+            </div>
+            <div class="preview-stack">
+              <article class="preview-card featured">
+                <img src="assets/screenshots/frq-bucket-challenge.png" alt="FRQ Bucket Challenge app showing deck and classroom mode selection." />
+                <div class="pc-body">
+                  <h3>FRQ Bucket Challenge</h3>
+                  <p>Decks, modes, partner coaching, and structured review.</p>
+                  <div class="status-row"><span class="badge gold">New paid product</span><span class="badge purple">Review game</span></div>
+                </div>
+              </article>
+              <article class="preview-card">
+                <img src="assets/screenshots/aaq-writing-trainer-lite.png" alt="AAQ Writing Trainer Lite source-to-draft workflow screen." />
+                <div class="pc-body">
+                  <h3>AAQ Writing Trainer Lite</h3>
+                  <p>Prompt decoding, evidence building, draft support, and teacher-reviewable writing.</p>
+                  <div class="status-row"><span class="badge blue">Free starter</span><span class="badge teal">Writing practice</span></div>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <div class="trust-strip" aria-label="Classroom-safe trust signals">
+          <div>No student login required for standalone apps.</div>
+          <div>Teacher guide included when part of the product pack.</div>
+          <div>Printable backup included when available.</div>
+          <div>Built specifically for AP Psychology practice.</div>
+          <div>TPT remains the store and checkout path.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-apps" class="section free-section" aria-labelledby="free-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Start here</span>
+            <h2 id="free-title" class="section-title">Start with free AP Psychology classroom apps.</h2>
+            <p class="section-lede">Try a free no-login classroom app before choosing a full product pack. Eduvate starter tools are designed for quick classroom use, skill practice, and low-prep AP Psychology review.</p>
+          </div>
+          <a class="btn btn-dark" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">View Free Apps on TPT</a>
+        </div>
+
+        <div class="product-grid" aria-label="Free Eduvate starter apps">
+          <article class="card product-card">
+            <div class="product-img"><img src="assets/screenshots/research-methods-detective.png" alt="Research Methods Detective case closed screen with claim, evidence, limitation, and model finding support." loading="lazy" /></div>
+            <div class="card-pad">
+              <div class="meta-row"><span class="badge blue">Free</span><span class="badge teal">Research Methods</span></div>
+              <h3>AP Psychology Research Methods Detective</h3>
+              <p>Students investigate research scenarios, make evidence-based decisions, and practice AP Psychology research-methods reasoning through a case-file style classroom app.</p>
+              <div class="list-title">Best for</div>
+              <ul class="mini-list"><li>Unit 0 review</li><li>Stations</li><li>Research practice</li></ul>
+              <div class="tech-note">No student login or roster required for the standalone app.</div>
+              <a class="btn btn-primary" href="https://www.teacherspayteachers.com/Product/AP-Psychology-Research-Methods-Activity-Free-Case-File-App-16960561" target="_blank" rel="noopener">View on TPT</a>
+            </div>
+          </article>
+
+          <article class="card product-card">
+            <div class="product-img"><img src="assets/screenshots/aaq-writing-trainer-lite.png" alt="AAQ Writing Trainer Lite app showing source card, studio briefing, step navigation, and writing coach rail." loading="lazy" /></div>
+            <div class="card-pad">
+              <div class="meta-row"><span class="badge blue">Free</span><span class="badge purple">Writing Practice</span></div>
+              <h3>AP Psychology AAQ Writing Trainer Lite</h3>
+              <p>Students practice AP Psychology writing by decoding prompts, building clearer responses, and checking reasoning against structured guidance.</p>
+              <div class="list-title">Best for</div>
+              <ul class="mini-list"><li>AAQ intro</li><li>Prompt decoding</li><li>Writing workshop</li></ul>
+              <div class="tech-note">Designed for classroom use without student account setup in the standalone app.</div>
+              <a class="btn btn-primary" href="https://www.teacherspayteachers.com/Product/AP-Psychology-AAQ-Writing-Practice-Free-Writing-Trainer-App-16961566" target="_blank" rel="noopener">View on TPT</a>
+            </div>
+          </article>
+
+          <article class="card product-card">
+            <div class="product-img"><img src="assets/screenshots/unit-0-science-practices-skill-sprint.png" alt="Unit 0 Science Practices Skill Sprint home screen with Sprint Mode, Full Class Mode, and AP science practice targets." loading="lazy" /></div>
+            <div class="card-pad">
+              <div class="meta-row"><span class="badge blue">Free</span><span class="badge gold">Science Practices</span></div>
+              <h3>AP Psychology Unit 0 Science Practices Skill Sprint</h3>
+              <p>Students practice research design, claims, evidence, data, and reasoning through fast, structured AP Psychology skill challenges.</p>
+              <div class="list-title">Best for</div>
+              <ul class="mini-list"><li>Bell ringers</li><li>Unit 0 review</li><li>Skill refreshers</li></ul>
+              <div class="tech-note">Built for fast classroom launch without requiring student accounts in the standalone app.</div>
+              <a class="btn btn-primary" href="https://www.teacherspayteachers.com/Product/AP-Psychology-Science-Practices-Skill-Sprint-Unit-0-Research-Data-Practice-16961090" target="_blank" rel="noopener">View on TPT</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="new" class="section featured" aria-labelledby="new-title">
+      <div class="container featured-grid">
+        <div class="feature-info">
+          <span class="eyebrow dark">New from Eduvate</span>
+          <h2 id="new-title">AP Psychology FRQ Bucket Challenge</h2>
+          <p>Students sort, apply, explain, and review AP Psychology concepts through a structured classroom challenge designed for FRQ skill practice and review.</p>
+          <div class="feature-stats" aria-label="FRQ Bucket Challenge features">
+            <div><strong>3</strong><span>Bucket types</span></div>
+            <div><strong>2+</strong><span>Classroom modes</span></div>
+            <div><strong>0</strong><span>Required student logins</span></div>
+          </div>
+          <div class="status-row" aria-label="FRQ use modes">
+            <span class="badge gold">Partner Coach Mode</span>
+            <span class="badge purple">Solo Score Sprint</span>
+            <span class="badge teal">Challenge Review</span>
+            <span class="badge blue">Printable / Station Support</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://www.teacherspayteachers.com/Product/AP-Psychology-FRQ-Review-Game-Concept-Application-Bucket-Challenge-16965193" target="_blank" rel="noopener">View FRQ Bucket Challenge on TPT</a>
+            <a class="btn btn-outline" href="#updates">Join Product Updates</a>
+          </div>
+        </div>
+        <div class="feature-panel">
+          <img src="assets/screenshots/frq-bucket-challenge.png" alt="AP Psychology FRQ Bucket Challenge deck and classroom mode selection screen." loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="section" aria-labelledby="why-title">
+      <div class="container">
+        <span class="eyebrow">Why Eduvate is different</span>
+        <h2 id="why-title" class="section-title">Built for real classroom constraints.</h2>
+        <p class="section-lede">Eduvate products are designed for real classrooms where time is limited, technology can be unpredictable, and teachers need more than a link.</p>
+        <div class="value-grid" aria-label="Eduvate value cards">
+          <article class="value-card"><div class="value-icon" aria-hidden="true">🚀</div><h3>No-login classroom apps</h3><p>Standalone app experiences are built to launch quickly without a full platform setup.</p></article>
+          <article class="value-card"><div class="value-icon" aria-hidden="true">🧠</div><h3>Built for AP Psychology reasoning</h3><p>Tasks push students toward applying concepts, explaining evidence, and avoiding common reasoning traps.</p></article>
+          <article class="value-card"><div class="value-icon" aria-hidden="true">🎯</div><h3>More purposeful than simple games</h3><p>The engagement is tied to research methods, writing, data interpretation, and review skills.</p></article>
+          <article class="value-card"><div class="value-icon" aria-hidden="true">📋</div><h3>Teacher materials included</h3><p>Product packs are built around classroom use, teacher directions, answer support, and debriefing.</p></article>
+          <article class="value-card"><div class="value-icon" aria-hidden="true">🖨️</div><h3>Printable backups ready</h3><p>When included, printable versions help keep the lesson usable if devices, filters, or internet access get in the way.</p></article>
+        </div>
+        <div class="constraint-note">
+          <div class="stamp">Classroom reality</div>
+          <p>Most products include a no-login app, teacher setup guide, student directions, printable backup, and privacy/troubleshooting notes. Individual product details may vary, so each TPT listing should be checked for what is included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <span class="eyebrow">How teachers use the apps</span>
+        <h2 id="workflow-title" class="section-title">Easy to launch. Easy to explain. Easy to use tomorrow.</h2>
+        <div class="steps" aria-label="Eduvate classroom workflow">
+          <article class="step"><h3>Open the app</h3><p>Use the product file or launch link included in the TPT resource package.</p></article>
+          <article class="step"><h3>Project or share</h3><p>Run it whole class, share the student file, or use it for stations and partner work.</p></article>
+          <article class="step"><h3>Students complete the challenge</h3><p>Students sort, write, explain, interpret data, or review concepts with structured prompts.</p></article>
+          <article class="step"><h3>Use the teacher support</h3><p>Teacher guides, answer support, debrief notes, and directions help keep the activity low-prep.</p></article>
+          <article class="step"><h3>Switch to printable backup</h3><p>If technology gets in the way, printable or station materials keep the class moving when included.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="section" aria-labelledby="collections-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Product collections</span>
+            <h2 id="collections-title" class="section-title">Explore AP Psychology classroom app collections.</h2>
+            <p class="section-lede">The page stays evergreen by showing the Eduvate product system, while individual cards and new releases can be updated as the TPT store grows.</p>
+          </div>
+          <a class="btn btn-dark" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">Browse All Products</a>
+        </div>
+        <div class="collections-grid" aria-label="Eduvate product collections">
+          <article class="collection-card"><h3>Research Methods + Science Practices</h3><p>Tools for research designs, variables, ethics, generalizability, data, claims, and evidence.</p><ul class="focus-list"><li>Research design</li><li>Variables</li><li>Claims</li><li>Evidence</li></ul><a class="btn btn-light" href="https://www.teacherspayteachers.com/Product/AP-Psychology-Research-Methods-Activity-Free-Case-File-App-16960561" target="_blank" rel="noopener">Explore Research Methods Tools</a></article>
+          <article class="collection-card"><h3>Writing Practice: AAQ / EBQ / FRQ</h3><p>Guided tools that help students decode prompts, organize evidence, explain concepts, and revise responses.</p><ul class="focus-list"><li>Prompt decoding</li><li>Drafting</li><li>Revision</li><li>Self-check</li></ul><a class="btn btn-light" href="https://www.teacherspayteachers.com/Product/AP-Psychology-AAQ-Writing-Practice-Free-Writing-Trainer-App-16961566" target="_blank" rel="noopener">Explore Writing Practice Tools</a></article>
+          <article class="collection-card"><h3>Data Interpretation Challenges</h3><p>Practice for reading patterns, interpreting simple tables or graphs, and avoiding overclaiming.</p><ul class="focus-list"><li>Data reading</li><li>Supported claims</li><li>Patterns</li><li>Limits</li></ul><a class="btn btn-light" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">Explore Data Tools</a></article>
+          <article class="collection-card"><h3>Game-Based Review</h3><p>Structured review games that help students apply, explain, sort, and revisit course concepts.</p><ul class="focus-list"><li>Concept application</li><li>Retrieval</li><li>Explanation</li><li>Review</li></ul><a class="btn btn-light" href="https://www.teacherspayteachers.com/Product/AP-Psychology-FRQ-Review-Game-Concept-Application-Bucket-Challenge-16965193" target="_blank" rel="noopener">Explore Review Games</a></article>
+          <article class="collection-card"><h3>Classroom Routines + Skill Sprints</h3><p>Fast-launch routines for bell ringers, warm-ups, stations, quick checks, and repeated skill practice.</p><ul class="focus-list"><li>Bell ringers</li><li>Skill fluency</li><li>Warm-ups</li><li>Practice habits</li></ul><a class="btn btn-light" href="https://www.teacherspayteachers.com/Product/AP-Psychology-Science-Practices-Skill-Sprint-Unit-0-Research-Data-Practice-16961090" target="_blank" rel="noopener">Explore Skill Sprint Tools</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="section signup" aria-labelledby="updates-title">
+      <div class="container signup-grid">
+        <div class="signup-panel">
+          <span class="eyebrow dark">Owned update channel</span>
+          <h2 id="updates-title">Join Eduvate AP Psychology Teacher Updates.</h2>
+          <p>Join the Eduvate update list for new AP Psychology classroom app releases, free product drops, and occasional teacher-built classroom tool updates.</p>
+          <div class="signup-promise">No weekly inbox overload — just practical updates when there is something useful to share.</div>
+          <div class="form-fields" aria-label="Google Form fields preview">
+            <div class="field-demo"><span>Name</span><small>Required</small></div>
+            <div class="field-demo"><span>Email address</span><small>Required</small></div>
+            <div class="field-demo"><span>What do you teach?</span><small>Required</small></div>
+            <div class="field-demo"><span>What AP Psychology skill or unit do you want more resources for?</span><small>Optional</small></div>
+          </div>
+          <a class="btn btn-gold" href="https://forms.gle/yZCrAmU6JjY2CxzQ9" target="_blank" rel="noopener">Join the Eduvate Update List</a>
+        </div>
+        <aside class="contact-panel" aria-label="Contact Eduvate">
+          <h3>Questions before trying a product?</h3>
+          <p>Have a question about an Eduvate classroom app, printable backup, or product fit? Send a message and include the product name so support is easier to provide.</p>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:eduvateclassroomapps@gmail.com">Email Eduvate</a>
+            <a class="btn btn-outline" href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">Visit TPT Store</a>
+          </div>
+          <p><strong>Email:</strong> <a href="mailto:eduvateclassroomapps@gmail.com">eduvateclassroomapps@gmail.com</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="assets/logos/eduvate-mark.svg" alt="Eduvate logo mark" /> Eduvate Classroom Apps</div>
+      <div>Teacher-built AP Psychology classroom apps. TPT remains the storefront.</div>
+      <div class="footer-links">
+        <a href="https://www.teacherspayteachers.com/store/eduvate-classroom-apps" target="_blank" rel="noopener">TPT Store</a>
+        <a href="https://forms.gle/yZCrAmU6JjY2CxzQ9" target="_blank" rel="noopener">Join Updates</a>
+        <a href="mailto:eduvateclassroomapps@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
